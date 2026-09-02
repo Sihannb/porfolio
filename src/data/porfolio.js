@@ -1,111 +1,319 @@
-export const data = { 
+export const data = {
   name: "Raheliarimanana Hasimbola Hyacinthe",
+
   shortName: "Hasimbola",
+
   title: {
     fr: "Développeur Full-Stack",
     en: "Full-Stack Developer",
   },
+
   subtitle: {
-    fr: "Étudiant passionné · Madagascar",
-    en: "Passionate student · Madagascar",
+    fr: "React.js · Node.js · Express.js · MongoDB",
+    en: "React.js · Node.js · Express.js · MongoDB",
   },
+
   about: {
-    fr: "Je suis Hasimbola, développeur web full-stack en formation. J'ai acquis une expérience concrète lors de mon stage de 3 mois à l'Institut National de la Statistique de Madagascar, où j'ai contribué à des projets réels de visualisation de données. En parallèle, je développe une plateforme e-commerce full-stack qui reflète ma maîtrise des technologies modernes.",
-    en: "I'm Hasimbola, a full-stack web developer in training. I gained hands-on experience during a 3-month internship at the National Institute of Statistics of Madagascar. I'm also building a full-stack e-commerce platform that showcases my skills with modern technologies.",
+    fr: "Je suis Hasimbola, développeur web Full-Stack en formation, spécialisé dans la conception d'applications web modernes avec React.js, Node.js et Express.js. J'ai acquis une première expérience professionnelle lors de mon stage de 3 mois à l'Institut National de la Statistique de Madagascar, où j'ai contribué à l'amélioration d'une application web et au développement d'un tableau de bord interactif de visualisation de données. Je développe également des projets personnels, notamment une application d'authentification utilisant React.js, Node.js, Express.js et MongoDB, ainsi qu'une plateforme Full-Stack actuellement développée avec React.js, Node.js, Express.js et PostgreSQL. Ces expériences me permettent de développer une vision complète du cycle de développement, du frontend à l'API et à la gestion des données.",
+
+    en: "I'm Hasimbola, a Full-Stack web developer in training, specializing in building modern web applications with React.js, Node.js and Express.js. I gained my first professional experience during a 3-month internship at the National Institute of Statistics of Madagascar, where I contributed to improving a web application and developing an interactive statistical data visualization dashboard. I also work on personal projects, including an authentication application built with React.js, Node.js, Express.js and MongoDB, as well as a Full-Stack platform currently developed with React.js, Node.js, Express.js and PostgreSQL. These experiences have helped me develop a complete understanding of the development cycle, from frontend interfaces to APIs and data management.",
   },
+
   contact: {
     github: "https://github.com/Sihannb/",
     email: "hasimbola1706@gmail.com",
     phones: ["+261 038 315 45 52", "+261 033 624 74 16"],
   },
+
   skills: [
     {
-      category: { fr: "Frontend", en: "Frontend" },
-      items: ["React.js", "Tailwind CSS", "Bootstrap", "HTML / CSS", "JavaScript"],
+      category: {
+        fr: "Frontend",
+        en: "Frontend",
+      },
+
+      items: [
+        "React.js",
+        "JavaScript",
+        "Tailwind CSS",
+        "HTML / CSS",
+        "Bootstrap",
+      ],
+
       highlight: true,
     },
+
     {
-      category: { fr: "Backend", en: "Backend" },
-      items: ["Laravel", "Express.js", "Node.js", "Java"],
+      category: {
+        fr: "Backend",
+        en: "Backend",
+      },
+
+      items: ["Node.js", "Express.js", "REST API", "Laravel", "Java"],
+
       highlight: true,
     },
+
     {
-      category: { fr: "Base de données", en: "Database" },
-      items: ["MySQL", "PostgreSQL", "MongoDB"],
+      category: {
+        fr: "Base de données",
+        en: "Database",
+      },
+
+      items: ["MongoDB", "PostgreSQL", "MySQL"],
+
+      highlight: true,
     },
+
     {
-      category: { fr: "Outils", en: "Tools" },
-      items: ["Git", "GitHub", "Docker", "n8n", "Ollama", "Redis"],
+      category: {
+        fr: "Outils & DevOps",
+        en: "Tools & DevOps",
+      },
+
+      items: ["Git", "GitHub", "Docker", "Postman", "n8n", "Redis"],
     },
   ],
+
   experience: [
     {
-      title: { fr: "Stagiaire Développeur Full-Stack", en: "Full-Stack Developer Intern" },
-      company: { fr: "Institut National de la Statistique — Madagascar", en: "National Institute of Statistics — Madagascar" },
-      date: { fr: "Mai 2025 – Août 2025 · 3 mois", en: "May 2025 – Aug 2025 · 3 months" },
+      title: {
+        fr: "Stagiaire Développeur Web Full-Stack",
+        en: "Web Full-Stack Developer Intern",
+      },
+
+      company: {
+        fr: "Institut National de la Statistique — Madagascar",
+        en: "National Institute of Statistics — Madagascar",
+      },
+
+      date: {
+        fr: "Mai 2025 – Août 2025 · 3 mois",
+        en: "May 2025 – Aug 2025 · 3 months",
+      },
 
       tasks: {
         fr: [
-          "Contribution à l'amélioration d'une application web existante",
-          "Refonte de l'interface utilisateur pour une meilleure expérience",
-          "Développement d'un tableau de bord interactif pour la visualisation des données statistiques",
-          "Affichage et analyse des données financières par région à l'échelle nationale",
-          "Intégration de nouvelles fonctionnalités selon les besoins métiers",
+          "Contribution à l'amélioration et à l'optimisation d'une application web existante.",
+          "Développement et intégration de nouvelles fonctionnalités selon les besoins métiers.",
+          "Conception et amélioration d'interfaces web pour faciliter l'utilisation de l'application.",
+          "Développement d'un tableau de bord interactif pour la visualisation et l'analyse des données statistiques.",
+          "Mise en place de visualisations de données financières par région à l'échelle nationale.",
         ],
+
         en: [
-          "Contributed to improving an existing web application",
-          "Redesigned the user interface for a better experience",
-          "Developed an interactive dashboard for statistical data visualization",
-          "Displayed and analyzed financial data by region at national scale",
-          "Integrated new features based on business requirements",
+          "Contributed to improving and optimizing an existing web application.",
+          "Developed and integrated new features based on business requirements.",
+          "Designed and improved web interfaces to enhance application usability.",
+          "Developed an interactive dashboard for statistical data visualization and analysis.",
+          "Implemented visualizations of financial data by region at the national level.",
         ],
       },
-      tools: "Laravel, CSS, Bootstrap, jQuery, MySQL, Chart.js",
-    }
+
+      tools: "Laravel, Bootstrap, jQuery, MySQL, Chart.js",
+    },
   ],
+
   projects: [
     {
-      image: "/instat.PNG",
-      name: { fr: "Tableau de bord statistique", en: "Statistical Dashboard" },
-      badge: { fr: "Stage — INSTAT Madagascar", en: "Internship — INSTAT Madagascar" },
-      badgeType: "work",
+      image: "/moviehub.png",
+
+      name: {
+        fr: "Plateforme de gestion multimédia",
+        en: "Multimedia Management Platform",
+      },
+
+      badge: {
+        fr: "Projet professionnel · En cours",
+        en: "Professional project · Ongoing",
+      },
+
+      badgeType: "professional",
+
       description: {
-        fr: "Application web de visualisation interactive des données statistiques nationales de Madagascar. Refonte complète de l'UI et intégration de graphiques dynamiques par région.",
-        en: "Web application for interactive visualization of Madagascar's national statistical data. Full UI redesign and dynamic charts integration by region.",
+        fr: "Plateforme Full-Stack conçue pour centraliser la gestion, le stockage et la diffusion de contenus multimédias. L'application repose sur une interface React.js, une API REST avec Node.js et Express.js, ainsi qu'une base PostgreSQL gérée avec Prisma.",
+
+        en: "Full-Stack platform designed to centralize the management, storage and delivery of multimedia content. The application uses a React.js interface, a REST API built with Node.js and Express.js, and a PostgreSQL database managed with Prisma.",
       },
+
       tasks: {
-        fr: ["Refonte UI pour améliorer l'expérience utilisateur", "Visualisation interactive des données statistiques nationales", "Analyse des données financières par région"],
-        en: ["UI redesign for improved user experience", "Interactive visualization of national statistical data", "Financial data analysis by region"],
+        fr: [
+          "Développement d'une interface d'administration moderne et responsive avec React.js et Tailwind CSS",
+          "Développement d'une API REST avec Node.js et Express.js",
+          "Conception et gestion des données avec PostgreSQL et Prisma",
+          "Mise en place de la gestion des utilisateurs et des rôles",
+          "Développement du processus de gestion et de validation des contenus multimédias",
+          "Gestion du stockage des vidéos et ressources associées avec MinIO",
+          "Conteneurisation de l'environnement de développement avec Docker",
+        ],
+
+        en: [
+          "Developed a modern and responsive administration interface with React.js and Tailwind CSS",
+          "Built a REST API with Node.js and Express.js",
+          "Designed and managed data with PostgreSQL and Prisma",
+          "Implemented user and role management",
+          "Developed the multimedia content management and validation workflow",
+          "Managed video and related resource storage with MinIO",
+          "Containerized the development environment with Docker",
+        ],
       },
+
+      tags: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Prisma",
+        "Docker",
+        "MinIO",
+      ],
+
+      icon: "Film",
+    },
+
+    {
+      image: "/instat.PNG",
+
+      name: {
+        fr: "Application de gestion et visualisation statistique",
+        en: "Statistical Management & Visualization Application",
+      },
+
+      badge: {
+        fr: "Stage — INSTAT Madagascar",
+        en: "Internship — INSTAT Madagascar",
+      },
+
+      badgeType: "work",
+
+      description: {
+        fr: "Application web destinée à la gestion et à la visualisation de données statistiques nationales de Madagascar. Le projet m'a permis de contribuer à l'amélioration d'une application existante et au développement d'interfaces de visualisation des données.",
+
+        en: "Web application designed to manage and visualize Madagascar's national statistical data. The project allowed me to contribute to improving an existing application and developing data visualization interfaces.",
+      },
+
+      tasks: {
+        fr: [
+          "Amélioration et optimisation d'une application web existante",
+          "Refonte de l'interface utilisateur pour améliorer l'expérience",
+          "Développement d'un tableau de bord interactif pour la visualisation des données",
+          "Analyse et présentation des données financières par région",
+          "Intégration de nouvelles fonctionnalités selon les besoins métiers",
+        ],
+
+        en: [
+          "Improved and optimized an existing web application",
+          "Redesigned the user interface to improve user experience",
+          "Developed an interactive dashboard for data visualization",
+          "Analyzed and presented financial data by region",
+          "Integrated new features according to business requirements",
+        ],
+      },
+
       tags: ["Laravel", "Bootstrap", "jQuery", "MySQL", "Chart.js"],
+
       icon: "BarChart2",
     },
+
+    {
+      image: "/authentication.png",
+
+      name: {
+        fr: "Application d'authentification Full-Stack",
+        en: "Full-Stack Authentication Application",
+      },
+
+      badge: {
+        fr: "Projet personnel",
+        en: "Personal project",
+      },
+
+      badgeType: "personal",
+
+      description: {
+        fr: "Application Full-Stack dédiée à l'authentification et à la gestion des utilisateurs. Ce projet m'a permis de mettre en pratique React.js côté frontend, Node.js et Express.js côté backend, ainsi que MongoDB pour la gestion des données.",
+
+        en: "Full-Stack application focused on authentication and user management. This project allowed me to practice React.js on the frontend, Node.js and Express.js on the backend, and MongoDB for data management.",
+      },
+
+      tasks: {
+        fr: [
+          "Développement de l'interface d'authentification avec React.js",
+          "Développement de l'API backend avec Node.js et Express.js",
+          "Mise en place de la gestion des utilisateurs",
+          "Connexion de l'application à MongoDB",
+          "Implémentation du processus d'authentification",
+          "Communication entre le frontend React.js et l'API REST",
+        ],
+
+        en: [
+          "Developed the authentication interface with React.js",
+          "Built the backend API with Node.js and Express.js",
+          "Implemented user management",
+          "Connected the application to MongoDB",
+          "Implemented the user authentication process",
+          "Connected the React.js frontend to the REST API",
+        ],
+      },
+
+      tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
+
+      icon: "ShieldCheck",
+    },
+
     {
       image: "/vrshopping.png",
-      name: { fr: "Plateforme E-commerce High-Tech", en: "High-Tech E-commerce Platform" },
-      badge: { fr: "Projet personnel · En cours", en: "Personal project · Ongoing" },
+
+      name: {
+        fr: "Plateforme E-commerce Full-Stack",
+        en: "Full-Stack E-commerce Platform",
+      },
+
+      badge: {
+        fr: "Projet personnel · En cours",
+        en: "Personal project · Ongoing",
+      },
+
       badgeType: "personal",
+
       description: {
-        fr: "Plateforme de vente en ligne dédiée aux produits high-tech avec une API REST complète, gestion des stocks, commandes et utilisateurs.",
-        en: "Online store for high-tech products with a complete REST API, inventory management, orders and user management.",
+        fr: "Projet personnel de plateforme e-commerce visant à mettre en pratique le développement d'une application Full-Stack avec React.js côté frontend et Node.js / Express.js côté backend.",
+
+        en: "Personal e-commerce platform project focused on practicing Full-Stack application development with React.js on the frontend and Node.js / Express.js on the backend.",
       },
+
       tasks: {
-        fr: ["Interface moderne et responsive avec React.js et Tailwind", "API REST avec Express.js pour produits, commandes et utilisateurs", "Gestion des données avec PostgreSQL", "Automatisation avec n8n, Docker, Ollama, Redis"],
-        en: ["Modern responsive UI with React.js and Tailwind CSS", "REST API with Express.js for products, orders and users", "Data management with PostgreSQL", "Automation with n8n, Docker, Ollama, Redis"],
+        fr: [
+          "Développement d'une interface moderne et responsive avec React.js et Tailwind CSS",
+          "Développement d'une API REST avec Node.js et Express.js",
+          "Gestion des produits et des données métier",
+          "Connexion entre le frontend, l'API backend et PostgreSQL",
+          "Utilisation de Docker pour l'environnement de développement",
+        ],
+
+        en: [
+          "Developed a modern and responsive interface with React.js and Tailwind CSS",
+          "Built a REST API with Node.js and Express.js",
+          "Managed products and business data",
+          "Connected the frontend, backend API and PostgreSQL",
+          "Used Docker for the development environment",
+        ],
       },
-      tags: ["React.js", "Express.js", "PostgreSQL", "Docker", "n8n", "Redis"],
+
+      tags: ["React.js", "Node.js", "Express.js", "PostgreSQL", "Docker"],
+
       icon: "ShoppingCart",
     },
   ],
 
   appName: {
     fr: "Application Carte Statistique",
-    en: "Statistical Card Application"
+    en: "Statistical Card Application",
   },
 
   image: "/images/instat.png",
 
-  github: "https://github.com/toncompte/projet",
+  github: "https://github.com/Sihannb/",
 
   demo: "https://demo.com",
 
