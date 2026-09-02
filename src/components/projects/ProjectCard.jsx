@@ -1,319 +1,190 @@
-import { useState } from "react";
 import {
   ArrowUpRight,
   BarChart3,
   Database,
+  Film,
   GitBranch,
   ShoppingCart,
   ShieldCheck,
-  Film,
 } from "lucide-react";
 
+function getIcon(icon) {
+  switch (icon) {
+    case "Film":
+      return Film;
+
+    case "BarChart2":
+      return BarChart3;
+
+    case "ShoppingCart":
+      return ShoppingCart;
+
+    case "ShieldCheck":
+      return ShieldCheck;
+
+    default:
+      return Database;
+  }
+}
+
 export default function ProjectCard({ project, lang, featured = false }) {
-  const [hov, setHov] = useState(false);
+  const Icon = getIcon(project.icon);
 
-  const isFr = lang === "fr";
-  const isPersonal = project.badgeType === "personal";
+  const title = project.name?.[lang] || project.name?.fr || "";
+  const description =
+    project.description?.[lang] || project.description?.fr || "";
 
-  const getIcon = (icon) => {
-    switch (icon) {
-      case "Film":
-        return Film;
+  const tasks = project.tasks?.[lang] || project.tasks?.fr || [];
 
-      case "BarChart2":
-        return BarChart3;
-
-      case "ShoppingCart":
-        return ShoppingCart;
-
-      case "ShieldCheck":
-        return ShieldCheck;
-
-      default:
-        return Database;
-    }
-  };
-
-  const projectTasks = project.tasks?.[lang] || [];
-  const projectTags = project.tags || [];
+  const badge = project.badge?.[lang] || project.badge?.fr || "";
 
   return (
     <article
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
       className={`
-        group relative overflow-hidden
-        rounded-2xl
-        border
-        bg-slate-900/50
-        backdrop-blur-xl
-        transition-all duration-300
-        ${
-          hov
-            ? "border-blue-500/40 shadow-2xl shadow-blue-950/10 -translate-y-1"
-            : "border-slate-800"
-        }
+        group relative overflow-hidden rounded-2xl border border-slate-800
+        bg-slate-950/70 transition-all duration-300
+        hover:-translate-y-1 hover:border-slate-700
+        ${featured ? "lg:col-span-2" : ""}
       `}
     >
-      {/* =====================================================
-          FEATURED GLOW
-      ===================================================== */}
-      {featured && (
-        <div className="absolute -top-32 -right-32 w-72 h-72 bg-blue-500/10 blur-3xl rounded-full pointer-events-none" />
-      )}
-
-      {/* =====================================================
-          FEATURED LABEL
-      ===================================================== */}
-      {featured && (
-        <div className="absolute top-5 right-5 z-10">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] sm:text-[11px] font-mono text-blue-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-
-            {isFr ? "Projet principal" : "Featured project"}
-          </span>
-        </div>
-      )}
-
+      {/* Image */}
       <div
         className={`
-          grid
-          ${featured ? "lg:grid-cols-[1.05fr_0.95fr]" : "md:grid-cols-[0.9fr_1.1fr]"}
+          relative overflow-hidden bg-slate-900
+          ${featured ? "aspect-[16/8]" : "aspect-video"}
         `}
       >
-        {/* =====================================================
-            IMAGE
-        ===================================================== */}
-        {project.image && (
-          <div
-            className={`
-              relative overflow-hidden
-              ${featured ? "lg:min-h-[430px]" : "md:min-h-[320px]"}
-              bg-slate-950
-            `}
-          >
-            <img
-              src={project.image}
-              alt={project.name?.[lang]}
-              loading="lazy"
-              className="
-                absolute inset-0
-                w-full h-full
-                object-cover object-top
-                transition-transform duration-700
-                group-hover:scale-105
-              "
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={title}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <Icon
+              size={featured ? 48 : 40}
+              strokeWidth={1.5}
+              className="text-slate-600"
             />
-
-            {/* Image overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-
-            {/* Project type */}
-            <div className="absolute bottom-5 left-5">
-              <span
-                className={`
-                  inline-flex
-                  px-3 py-1.5
-                  rounded-full
-                  border
-                  text-[10px] sm:text-[11px]
-                  font-mono
-                  ${
-                    isPersonal
-                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                      : "bg-blue-500/10 text-blue-400 border-blue-500/30"
-                  }
-                `}
-              >
-                {project.badge?.[lang]}
-              </span>
-            </div>
           </div>
         )}
 
-        {/* =====================================================
-            CONTENT
-        ===================================================== */}
-        <div className="relative p-6 sm:p-7 lg:p-8 flex flex-col">
-          {/* Header */}
-          <div className="flex items-start justify-between gap-4">
-            <div
-              className="
-                w-11 h-11
-                rounded-xl
-                flex items-center justify-center
-                text-blue-400
-                bg-blue-500/10
-                border border-blue-500/20
-                flex-shrink-0
-              "
-            >
-              {getIcon()}
-            </div>
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
 
-            {!project.image && (
-              <span
-                className={`
-                  text-[10px] font-mono px-3 py-1.5 rounded-full border
-                  ${
-                    isPersonal
-                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                      : "bg-blue-500/10 text-blue-400 border-blue-500/30"
-                  }
-                `}
-              >
-                {project.badge?.[lang]}
-              </span>
-            )}
+        {/* Icon */}
+        <div className="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-slate-950/80 text-slate-200 backdrop-blur">
+          <Icon size={18} />
+        </div>
+
+        {/* Featured badge */}
+        {featured && (
+          <div className="absolute right-5 top-5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400 backdrop-blur">
+            {lang === "fr" ? "Projet principal" : "Main project"}
           </div>
+        )}
+      </div>
 
-          {/* Title */}
-          <h3
-            className={`
-              mt-5
-              font-bold
-              text-white
-              leading-tight
-              ${featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}
-            `}
-          >
-            {project.name?.[lang]}
-          </h3>
+      {/* Content */}
+      <div className="p-5 sm:p-6">
+        {/* Badge */}
+        {badge && (
+          <span className="inline-flex rounded-full border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-400">
+            {badge}
+          </span>
+        )}
 
-          {/* Description */}
-          <p
-            className={`
-              mt-4
-              text-sm
-              text-slate-400
-              leading-relaxed
-              ${featured ? "max-w-2xl" : ""}
-            `}
-          >
-            {project.description?.[lang]}
-          </p>
+        {/* Title */}
+        <h3
+          className={`
+            mt-4 font-bold tracking-tight text-white
+            ${featured ? "text-2xl sm:text-3xl" : "text-xl"}
+          `}
+        >
+          {title}
+        </h3>
 
-          {/* =================================================
-              TASKS
-          ================================================= */}
-          {projectTasks.length > 0 && (
-            <div className="mt-6">
-              <p className="mb-3 text-[10px] uppercase tracking-[0.18em] font-semibold text-slate-500">
-                {isFr ? "Points clés" : "Key points"}
-              </p>
+        {/* Description */}
+        <p className="mt-3 text-sm leading-relaxed text-slate-400">
+          {description}
+        </p>
 
-              <ul
-                className={`
-                  grid gap-x-6 gap-y-2
-                  ${featured ? "sm:grid-cols-2" : "grid-cols-1"}
-                `}
-              >
-                {projectTasks.map((task, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-2.5 text-sm text-slate-400 leading-relaxed"
-                  >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-                    <span>{task}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Tasks */}
+        {tasks.length > 0 && (
+          <div className="mt-5">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {lang === "fr" ? "Missions principales" : "Main responsibilities"}
+            </p>
+
+            <ul className="space-y-2">
+              {tasks.slice(0, featured ? 6 : 4).map((task, index) => (
+                <li
+                  key={index}
+                  className="flex gap-2 text-sm leading-relaxed text-slate-400"
+                >
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
+                  <span>{task}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Technologies */}
+        {project.tags?.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => {
+              const highlighted = [
+                "React.js",
+                "Node.js",
+                "Express.js",
+              ].includes(tag);
+
+              return (
+                <span
+                  key={tag}
+                  className={`
+                    rounded-lg border px-2.5 py-1 text-xs
+                    ${
+                      highlighted
+                        ? "border-blue-500/20 bg-blue-500/10 text-blue-400"
+                        : "border-slate-800 bg-slate-900 text-slate-500"
+                    }
+                  `}
+                >
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Actions */}
+        <div className="mt-6 flex flex-wrap gap-3">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500"
+            >
+              {lang === "fr" ? "Voir le projet" : "View project"}
+              <ArrowUpRight size={15} />
+            </a>
           )}
 
-          {/* =================================================
-              TECHNOLOGIES
-          ================================================= */}
-          {projectTags.length > 0 && (
-            <div className="mt-6">
-              <p className="mb-3 text-[10px] uppercase tracking-[0.18em] font-semibold text-slate-500">
-                {isFr ? "Technologies" : "Technologies"}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {projectTags.map((tag) => {
-                  const isCoreStack = [
-                    "React.js",
-                    "Node.js",
-                    "Express.js",
-                  ].includes(tag);
-
-                  return (
-                    <span
-                      key={tag}
-                      className={`
-                        px-2.5 py-1.5
-                        rounded-md
-                        text-[10px] sm:text-[11px]
-                        font-mono
-                        border
-                        transition-colors
-                        ${
-                          isCoreStack
-                            ? "bg-blue-500/10 text-blue-300 border-blue-500/20"
-                            : "bg-slate-800/60 text-slate-400 border-slate-700/70"
-                        }
-                      `}
-                    >
-                      {tag}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* =================================================
-              ACTIONS
-          ================================================= */}
-          {(project.demo || project.github) && (
-            <div className="mt-auto pt-7 flex flex-wrap gap-3">
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-2
-                    px-4 py-2.5
-                    rounded-lg
-                    bg-blue-600
-                    hover:bg-blue-500
-                    text-white
-                    text-sm
-                    font-semibold
-                    transition-colors
-                  "
-                >
-                  {isFr ? "Voir le projet" : "View project"}
-
-                  <ArrowUpRight size={15} />
-                </a>
-              )}
-
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-2
-                    px-4 py-2.5
-                    rounded-lg
-                    border border-slate-700
-                    hover:border-slate-600
-                    hover:bg-slate-800
-                    text-slate-300
-                    text-sm
-                    font-semibold
-                    transition-colors
-                  "
-                >
-                  <GitBranch size={15} />
-                  GitHub
-                </a>
-              )}
-            </div>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-900 hover:text-white"
+            >
+              <GitBranch size={15} />
+              GitHub
+            </a>
           )}
         </div>
       </div>
