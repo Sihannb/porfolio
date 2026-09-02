@@ -3,8 +3,13 @@ import Label from "../common/Label";
 import { data } from "../../data/porfolio";
 import ContactLink from "../common/ContactLink";
 
-import { ArrowUpRight, Github, Mail, Phone, Code2 } from "lucide-react";
-
+import {
+  ArrowUpRight,
+  GitBranch,
+  Mail,
+  Phone,
+  Code2,
+} from "lucide-react";
 export default function Footer({ lang }) {
   const currentYear = new Date().getFullYear();
 
@@ -46,7 +51,7 @@ export default function Footer({ lang }) {
 
           {/* GitHub */}
           <ContactLink
-            icon={<Github size={16} />}
+            icon={<GitBranch size={16} />}
             href={data.contact.github}
             label="GitHub / Sihannb"
           />

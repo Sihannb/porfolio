@@ -3,9 +3,10 @@ import {
   ArrowUpRight,
   BarChart3,
   Database,
-  Github,
+  GitBranch,
   ShoppingCart,
   ShieldCheck,
+  Film,
 } from "lucide-react";
 
 export default function ProjectCard({ project, lang, featured = false }) {
@@ -14,19 +15,22 @@ export default function ProjectCard({ project, lang, featured = false }) {
   const isFr = lang === "fr";
   const isPersonal = project.badgeType === "personal";
 
-  const getIcon = () => {
-    switch (project.icon) {
+  const getIcon = (icon) => {
+    switch (icon) {
+      case "Film":
+        return Film;
+
       case "BarChart2":
-        return <BarChart3 size={22} />;
+        return BarChart3;
 
       case "ShoppingCart":
-        return <ShoppingCart size={22} />;
+        return ShoppingCart;
 
       case "ShieldCheck":
-        return <ShieldCheck size={22} />;
+        return ShieldCheck;
 
       default:
-        return <Database size={22} />;
+        return Database;
     }
   };
 
@@ -305,7 +309,7 @@ export default function ProjectCard({ project, lang, featured = false }) {
                     transition-colors
                   "
                 >
-                  <Github size={15} />
+                  <GitBranch size={15} />
                   GitHub
                 </a>
               )}
