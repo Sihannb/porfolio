@@ -10,12 +10,19 @@ import Footer from "./components/layout/Footer.jsx";
 import Education from "./components/Education.jsx";
 import TechStack from "./components/Techstack.jsx";
 
-export default function App () {
+export default function App() {
   const [lang, setLang] = useState("fr");
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 text-slate-100 overflow-x-hidden">
-
+    <div
+      className="
+      relative min-h-screen
+      bg-[#000000]
+      text-[#F5F5F5]
+      overflow-x-hidden
+      selection:bg-[#007BFF]/30
+    "
+    >
       {/* Background effects */}
       <Particles />
 
@@ -24,9 +31,8 @@ export default function App () {
 
       {/* Main content */}
       <main className="relative z-10">
-
         {/* HERO */}
-        <section className="pt-24">
+        <section id="home" className="pt-24">
           <Hero lang={lang} />
         </section>
 
@@ -45,15 +51,16 @@ export default function App () {
           <Projects lang={lang} />
         </section>
 
-        <TechStack lang={lang} /> 
+        {/* TECH STACK */}
+        <TechStack lang={lang} />
 
+        {/* EDUCATION */}
         <Education lang={lang} />
 
-        {/* FOOTER */}
+        {/* CONTACT */}
         <section className="pt-20">
           <Footer lang={lang} />
         </section>
-
       </main>
     </div>
   );

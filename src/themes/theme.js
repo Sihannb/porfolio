@@ -1,21 +1,30 @@
+
 export const C = {
-  bg: "#F8FAFC",
+  // Main backgrounds
+  bg: "#000000",
+  bgSecondary: "#0A0A0A",
 
-  bgCard: "#FFFFFF",
-  bgCardHover: "#F1F5F9",
+  // Cards
+  bgCard: "#111111",
+  bgCardHover: "#171717",
 
-  blue: "#2563EB",
-  blueLight: "#3B82F6",
-  blueDim: "#DBEAFE",
+  // Brand colors
+  blue: "#007BFF",
+  blueLight: "#3395FF",
+  blueDim: "rgba(0, 123, 255, 0.12)",
 
-  white: "#0F172A",
+  red: "#FF073A",
+  redDim: "rgba(255, 7, 58, 0.12)",
 
-  muted: "#64748B",
+  // Typography
+  white: "#F5F5F5",
+  muted: "#A1A1AA",
+  mutedDark: "#71717A",
 
-  border: "#E2E8F0",
-  borderHover: "#2563EB",
+  // Borders
+  border: "#242424",
+  borderHover: "#007BFF",
 
-  green: "#10B981",
-
+  // Typography
   mono: "'Fira Code', monospace",
 };

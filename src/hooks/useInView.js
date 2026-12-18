@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function useInView(threshold = 0.15) {
+export default function useInView(threshold = 0.05) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {

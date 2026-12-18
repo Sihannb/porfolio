@@ -116,7 +116,7 @@ export const data = {
 
   projects: [
     {
-      image: "/moviehub.png",
+      image: "/mtefop_media.png",
 
       name: {
         fr: "Plateforme de gestion multimédia",

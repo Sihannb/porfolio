@@ -8,29 +8,35 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-function getIcon(icon) {
+// Affichage des icônes sans créer de composant dynamique pendant le rendu
+function renderIcon(icon, size, className = "") {
+  const props = {
+    size,
+    className,
+    strokeWidth: 1.5,
+  };
+
   switch (icon) {
     case "Film":
-      return Film;
+      return <Film {...props} />;
 
     case "BarChart2":
-      return BarChart3;
+      return <BarChart3 {...props} />;
 
     case "ShoppingCart":
-      return ShoppingCart;
+      return <ShoppingCart {...props} />;
 
     case "ShieldCheck":
-      return ShieldCheck;
+      return <ShieldCheck {...props} />;
 
     default:
-      return Database;
+      return <Database {...props} />;
   }
 }
 
 export default function ProjectCard({ project, lang, featured = false }) {
-  const Icon = getIcon(project.icon);
-
   const title = project.name?.[lang] || project.name?.fr || "";
+
   const description =
     project.description?.[lang] || project.description?.fr || "";
 
@@ -59,15 +65,13 @@ export default function ProjectCard({ project, lang, featured = false }) {
             src={project.image}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
+            loading={featured ? "eager" : "lazy"}
+            fetchPriority={featured ? "high" : "auto"}
+            decoding="async"
           />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <Icon
-              size={featured ? 48 : 40}
-              strokeWidth={1.5}
-              className="text-slate-600"
-            />
+            {renderIcon(project.icon, featured ? 48 : 40, "text-slate-600")}
           </div>
         )}
 
@@ -76,7 +80,7 @@ export default function ProjectCard({ project, lang, featured = false }) {
 
         {/* Icon */}
         <div className="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-slate-950/80 text-slate-200 backdrop-blur">
-          <Icon size={18} />
+          {renderIcon(project.icon, 18)}
         </div>
 
         {/* Featured badge */}

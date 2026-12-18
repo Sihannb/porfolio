@@ -8,13 +8,13 @@ const technologies = [
   {
     name: "React.js",
     category: "core",
-    logo: "https://cdn.worldvectorlogo.com/logos/react-2.svg",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
     link: "https://react.dev",
   },
   {
     name: "JavaScript",
     category: "core",
-    logo: "https://cdn.worldvectorlogo.com/logos/logo-javascript.svg",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
     link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   },
   {
@@ -243,12 +243,16 @@ export default function TechStack({ lang }) {
                         src={tech.logo}
                         alt={tech.name}
                         loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                         className="
-                            w-full h-full
-                            object-contain
-                            transition-transform duration-300
-                            group-hover:scale-110
-                          "
+                              w-full h-full
+                              object-contain
+                              transition-transform duration-300
+                              group-hover:scale-110
+                            "
                       />
                     </div>
 
