@@ -1,3 +1,4 @@
+
 export const data = {
   name: "Raheliarimanana Hasimbola Hyacinthe",
 
@@ -9,20 +10,21 @@ export const data = {
   },
 
   subtitle: {
-    fr: "React.js · Node.js · Express.js · MongoDB",
-    en: "React.js · Node.js · Express.js · MongoDB",
+    fr: "React.js · Node.js · Laravel · PostgreSQL",
+    en: "React.js · Node.js · Laravel · PostgreSQL",
   },
 
   about: {
-    fr: "Je suis Hasimbola, développeur web Full-Stack en formation, spécialisé dans la conception d'applications web modernes avec React.js, Node.js et Express.js. J'ai acquis une première expérience professionnelle lors de mon stage de 3 mois à l'Institut National de la Statistique de Madagascar, où j'ai contribué à l'amélioration d'une application web et au développement d'un tableau de bord interactif de visualisation de données. Je développe également des projets personnels, notamment une application d'authentification utilisant React.js, Node.js, Express.js et MongoDB, ainsi qu'une plateforme Full-Stack actuellement développée avec React.js, Node.js, Express.js et PostgreSQL. Ces expériences me permettent de développer une vision complète du cycle de développement, du frontend à l'API et à la gestion des données.",
+    fr: "Je suis Hasimbola, développeur web Full-Stack junior, Licence Professionnelle en Développement Web à AKAMASOA, soutenance réalisée. Je crée des outils internes et des applications de gestion avec React.js, Node.js, Laravel et PostgreSQL. J'ai acquis une expérience professionnelle lors de mon stage de 3 mois à l'Institut National de la Statistique de Madagascar (INSTAT), où j'ai amélioré une application web existante et développé un tableau de bord interactif de visualisation de données. Je développe également MTEFoP Media, une plateforme Full-Stack de gestion multimédia avec React.js, Node.js, Express.js, PostgreSQL, Prisma et MinIO, ainsi qu'une application d'authentification avec React.js, Node.js et MongoDB. Ces expériences me donnent une vision complète du cycle de développement, du frontend à l'API et à la gestion des données.",
 
-    en: "I'm Hasimbola, a Full-Stack web developer in training, specializing in building modern web applications with React.js, Node.js and Express.js. I gained my first professional experience during a 3-month internship at the National Institute of Statistics of Madagascar, where I contributed to improving a web application and developing an interactive statistical data visualization dashboard. I also work on personal projects, including an authentication application built with React.js, Node.js, Express.js and MongoDB, as well as a Full-Stack platform currently developed with React.js, Node.js, Express.js and PostgreSQL. These experiences have helped me develop a complete understanding of the development cycle, from frontend interfaces to APIs and data management.",
+    en: "I am Hasimbola, a junior Full-Stack web developer, with a Professional Bachelor's degree in Web Development at AKAMASOA, where I have completed my thesis defense. I build internal tools and management applications using React.js, Node.js, Laravel and PostgreSQL. I gained professional experience during a three-month internship at the National Institute of Statistics of Madagascar (INSTAT), where I improved an existing web application and developed an interactive data visualization dashboard. I am also developing MTEFoP Media, a Full-Stack multimedia management platform using React.js, Node.js, Express.js, PostgreSQL, Prisma and MinIO, as well as an authentication application with React.js, Node.js and MongoDB. These experiences give me a comprehensive understanding of the development lifecycle, from frontend interfaces to APIs and data management.",
   },
 
   contact: {
     github: "https://github.com/Sihannb/",
+    linkedin: "https://linkedin.com/in/hasimbola-hyacinthe",
     email: "hasimbola1706@gmail.com",
-    phones: ["+261 038 315 45 52", "+261 033 624 74 16"],
+    phones: ["+261 38 315 45 52", "+261 33 624 74 16"],
   },
 
   skills: [
@@ -49,7 +51,7 @@ export const data = {
         en: "Backend",
       },
 
-      items: ["Node.js", "Express.js", "REST API", "Laravel", "Java"],
+      items: ["Node.js", "Express.js", "REST API", "Laravel", "PHP"],
 
       highlight: true,
     },
@@ -71,7 +73,7 @@ export const data = {
         en: "Tools & DevOps",
       },
 
-      items: ["Git", "GitHub", "Docker", "Postman", "n8n", "Redis"],
+      items: ["Git", "GitHub", "Docker", "Postman", "Prisma", "MinIO"],
     },
   ],
 
@@ -119,13 +121,13 @@ export const data = {
       image: "/mtefop_media.png",
 
       name: {
-        fr: "Plateforme de gestion multimédia",
-        en: "Multimedia Management Platform",
+        fr: "MTEFoP Media — Plateforme de gestion multimédia",
+        en: "MTEFoP Media — Multimedia Management Platform",
       },
 
       badge: {
-        fr: "Projet professionnel · En cours",
-        en: "Professional project · Ongoing",
+        fr: "Projet de Fin d'Études · Licence Professionnelle",
+        en: "Final Year Project · Professional Bachelor's Degree",
       },
 
       badgeType: "professional",
@@ -305,17 +307,4 @@ export const data = {
       icon: "ShoppingCart",
     },
   ],
-
-  appName: {
-    fr: "Application Carte Statistique",
-    en: "Statistical Card Application",
-  },
-
-  image: "/images/instat.png",
-
-  github: "https://github.com/Sihannb/",
-
-  demo: "https://demo.com",
-
-  badgeType: "professional",
 };

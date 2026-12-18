@@ -69,8 +69,8 @@ export default function Hero({ lang }) {
           {/* Short positioning */}
           <p className="mt-3 text-slate-500 text-sm max-w-xl leading-relaxed">
             {lang === "fr"
-              ? "Je conçois des applications web modernes, du frontend React.js aux API backend avec Node.js et Express.js."
-              : "I build modern web applications, from React.js frontends to backend APIs with Node.js and Express.js."}
+              ? "Je crée des outils internes et des applications de gestion, du frontend React.js aux API backend Node.js / Laravel, avec PostgreSQL."
+              : "I build internal tools and management applications, from React.js frontends to Node.js / Laravel backend APIs, with PostgreSQL."}
           </p>
 
           {/* Buttons */}
@@ -83,20 +83,48 @@ export default function Hero({ lang }) {
               {lang === "fr" ? "Me contacter" : "Contact me"}
             </NavBtn>
           </div>
+
+          {/* Social links */}
+          <div className="flex flex-wrap gap-4 mt-6 text-sm text-slate-400">
+            <a
+              href={data.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-blue-400"
+            >
+              GitHub ↗
+            </a>
+
+            <a
+              href={data.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-blue-400"
+            >
+              LinkedIn ↗
+            </a>
+
+            <a
+              href={`mailto:${data.contact.email}`}
+              className="transition-colors hover:text-blue-400"
+            >
+              Email ↗
+            </a>
+          </div>
         </div>
 
         {/* RIGHT SIDE IMAGE */}
-        <div className="relative group">
-          {/* rotating gradient circle */}
-          <div className="absolute w-[340px] h-[340px] rounded-full animate-spin-slow">
+        <div className="relative group flex items-center justify-center shrink-0">
+          {/* Rotating gradient circle */}
+          <div className="absolute w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full animate-spin-slow">
             <div className="w-full h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 blur-sm opacity-70" />
           </div>
 
-          {/* glow outer ring */}
-          <div className="absolute w-[300px] h-[300px] rounded-full bg-blue-500/20 blur-2xl" />
+          {/* Glow outer ring */}
+          <div className="absolute w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full bg-blue-500/20 blur-2xl" />
 
-          {/* image container */}
-          <div className="relative w-72 h-72 rounded-full overflow-hidden border-2 border-slate-700 shadow-2xl">
+          {/* Image container */}
+          <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-slate-700 shadow-2xl">
             <img
               src={profile}
               alt="Hasimbola - Développeur Full-Stack"
@@ -112,7 +140,7 @@ export default function Hero({ lang }) {
           scroll
         </span>
 
-        <div className="w-px h-10 bg-gradient-to-b from-slate-400 to-transparent" />
+        <div className="w-px h-10 bg-linear-to-b from-slate-400 to-transparent" />
       </div>
     </section>
   );
