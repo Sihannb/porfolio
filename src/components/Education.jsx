@@ -7,11 +7,11 @@ const education = [
   {
     id: "licence",
 
-    year: "2025 – 2026",
+    year: "2026",
 
     status: {
-      fr: "En cours",
-      en: "In progress",
+      fr: "Soutenue",
+      en: "Completed",
     },
 
     statusColor: "blue",
