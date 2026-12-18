@@ -17,8 +17,8 @@ const education = [
     statusColor: "blue",
 
     degree: {
-      fr: "Licence — Développement Web & Mobile",
-      en: "Bachelor's Degree — Web & Mobile Development",
+      fr: "Licence — Développement Web & Applications",
+      en: "Bachelor's Degree — Web  Development",
     },
 
     school: "Université Saint Vincent de Paul Akamasoa",
@@ -31,14 +31,14 @@ const education = [
     skills: {
       fr: [
         "Développement Full-Stack",
-        "Développement Web & Mobile",
+        "Développement Web & Applications",
         "Bases de données",
         "Conception d'applications",
       ],
 
       en: [
         "Full-Stack development",
-        "Web & mobile development",
+        "Web & application development",
         "Databases",
         "Application design",
       ],
